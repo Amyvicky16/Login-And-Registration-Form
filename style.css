@@ -1,0 +1,323 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+    
+    /* General Body Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color:#2c2c3e;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Main Authentication Container */
+.auth-container {
+    display: flex;
+    width: 90%;
+    max-width: 75rem;
+    min-height: 43.75rem;
+    background-color: #1e1e2f;
+    border-radius: 1.25;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Left Side (Image and Branding) */
+.auth-left {
+    flex: 0 0 45%;
+    background: url(./image/3d-mountain-landscape-sunset.jpg) no-repeat center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5rem;
+    color: #fff;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.back-button {
+    position: absolute;
+    top: 2.5rem;
+    right: 2.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 0.625rem 1.25;
+    border-radius: 1.25;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.image-content h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+.slider-dots span {
+    display: inline-block;
+    height: 0.5rem;
+    width: 1.5625rem;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 0.25rem;
+    margin-right: 0.3125rem;
+}
+
+.slider-dots span.active {
+    background-color: #fff;
+    width: 2.5rem;
+}
+
+/* Right Side (Forms) */
+.auth-right {
+    flex: 1;
+    padding: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+#toggle {
+    display: none;
+}
+
+.card-flipper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+#toggle:checked ~ .card-flipper {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+.form-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.form-wrapper h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.625rem;
+}
+
+.form-wrapper p {
+    color: #a0a0b0;
+    margin-bottom: 1.875rem;
+}
+
+.toggle-label {
+    color: #8a4fff;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    background-color: #2c2c3e;
+    border: 1px solid #40405a;
+    border-radius: 0.625rem;
+    padding: 0.9375rem;
+    color: #fff;
+    margin-bottom: 0.9375rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+form input::placeholder {
+    color: #a0a0b0;
+}
+
+.name-fields {
+    display: flex;
+    gap: 0.9375rem;
+}
+
+.terms {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    color: #a0a0b0;
+}
+
+.terms input {
+    margin-right: 0.625rem;
+}
+
+.terms a {
+    color: #8a4fff;
+    text-decoration: none;
+}
+
+form button {
+    width: 100%;
+    padding: 0.9375rem;
+    background-color: #8a4fff;
+    border: none;
+    border-radius: 0.625rem;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #703cd9;
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    margin: -0.625rem 0 1.25rem;
+    color: #8a4fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+/* Social Login */
+.social-login {
+    margin-top: 1.875rem;
+}
+
+.separator {
+    text-align: center;
+    color: #a0a0b0;
+    margin-bottom: 1.25rem;
+    position: relative;
+}
+
+.separator::before, .separator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 35%;
+    height: 1px;
+    background-color: #40405a;
+}
+
+.separator::before {
+    left: 0;
+}
+
+.separator::after {
+    right: 0;
+}
+
+.social-buttons {
+    display: flex;
+    gap: 0.9375rem;
+}
+
+.social-buttons button {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+}
+
+.social-buttons .google {
+    background-color: #fff;
+    color: #1e1e2f;
+    border: 1px solid #40405a;
+}
+
+.social-buttons .apple {
+    background-color: #000;
+    color: #fff;
+    border: 1px solid #40405a;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .auth-container {
+        flex-direction: column;
+        width: 90%;
+        max-width: 31.25rem;
+        min-height: 43.73rem;
+        margin: 1.25rem 0;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .auth-left {
+       display: none; /*  Hide image section on smaller screens as requested */
+    }
+    
+    .auth-right {
+        padding: 2.5rem;
+        border-radius: 1.25rem; /* Add border radius to all corners */
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        background-color: #2c2c3e;
+        padding: 1.25rem;
+    }
+    
+    .auth-container {
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .auth-right {
+        padding: 1.25rem;
+        border-radius: 1.25rem;
+    }
+
+    .name-fields {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .form-wrapper h2 {
+        font-size: 1.8rem;
+    }
+
+    .social-buttons {
+        flex-direction: column;
+    }
+}
